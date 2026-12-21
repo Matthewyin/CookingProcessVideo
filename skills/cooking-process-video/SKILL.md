@@ -17,6 +17,8 @@ metadata:
 
 用户当前指令优先于 Skill。进入实际制作后，按已定画幅在独立目录[初始化本片参数](references/video-production/design-tokens.md)，使用 `cooking-9x16` 或 `cooking-16x9`，均为 24 fps。只做咨询、考证或文案时无需初始化。分镜、试拍和返工沿用[复查表](references/case-checklist-and-pitfalls.md)第四节，在六列工序表内衔接状态和动作。审核按 24 fps 核对运动证据和账本。
 
+**可选 GSAP 动效 1.0**　Step 2 将六列工序表的动作帧写入 cues，Step 3–4 用 scripts/compose.py --chunk C01 预演、合成。按原生画幅分开冻结 24 fps 的 timeline_manifest.json，保留独立食安轨与真实物理动作。将 S 指向本技能目录，在片内运行 `python3 -B "$S/scripts/motion.py" assets/move.json`，见[七项动效、适用边界和复验命令](references/video-production/motion.md)。未选镜头不填该字段。
+
 按需查[公共规范](references/video-production/README.md)。分镜或获批派发时补齐[任务书](references/video-production/shot-contract.md)，跨机装配前[冻结输入](references/video-production/reproducibility.md)，分段与续渲前[检查清单](references/video-production/render-manifest.md)，送审时[分级复检](references/video-production/review-protocol.md)，切换阶段或中断时[记录决定与恢复点](references/video-production/handoff.md)。沿用本流程的预算、审批和审核分工。
 
 ---

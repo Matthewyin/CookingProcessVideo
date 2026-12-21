@@ -2,6 +2,8 @@
 
 烹饪过程视频制作 Skill，当前版本 **1.4**。适用于菜品工序、食材解构、地域吃法、技法与炊具原理。支持 16:9 横屏和原生 9:16 竖屏，均为 24 fps。
 
+[可选离线动效 1.0](skills/cooking-process-video/references/video-production/motion.md) 支持多轨定时、路径运动、轮廓渐绘、局部聚焦、跟随标注、遮罩与逐帧缓存。制备端需自备 GSAP 3.15.0 和两项插件，设置 `GSAP_DIST` 并指定或自动查找 Chrome。无动效项目与冻结后的合成端无需浏览器和 GSAP。
+
 ## 安装
 
 ```bash
