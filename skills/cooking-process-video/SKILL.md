@@ -1,6 +1,6 @@
 ---
 name: cooking-process-video
-description: 用于菜品、地域吃法、食材切配、烹饪技法与炊具原理视频的选题考证、创作方向比较、感官设计、餐桌记忆与评论互动、逐镜提示词、试拍、总装、审核和封面文案。支持横屏 16:9 与原生竖屏 9:16。Use for culinary video planning, storyboarding, motion prompts, production and review. 普通菜谱问答无需启用。
+description: 用于菜品、地域吃法、食材切配、烹饪技法与炊具原理视频的选题考证、创作方向比较、感官设计、餐桌记忆与评论互动、逐镜提示词、试拍、总装、审核、封面文案及审核后的视频号和小红书草稿。支持横屏 16:9 与原生竖屏 9:16。Use for culinary video planning, storyboarding, motion prompts, production and review. 普通菜谱问答无需启用。
 metadata:
   version: "1.4"
 ---
@@ -13,11 +13,18 @@ metadata:
 
 新片、互动文案或评论复盘按[餐桌记忆与互动](references/audience-memory.md)执行。第 1–3 节用于考证、选向与实物辨认，第 4 节用于排镜和审核，第 5 节用于发布稿和下一期线索。单项任务只读对应部分。
 
+### 仅升级后新立项的完整制作
+
+按[新片制作补充流程](references/video-production/reel.md)在原节点运行 [reel.py](references/video-production/scripts/reel.py)。在制、冻结、续作、旧片补做及单项任务沿旧流程，不迁移、不补审。
+- 立项 find 同类案例、实耗、可复用视听素材及获准反馈。Step 1.5 写情绪、三个记忆点、开场、高潮与留白。批量前用代表镜定调。用食材、烹制、成菜。先按原六列逐镜表跑 frames，连续沸腾单首帧，落定或转姿用不同首尾帧。未核实 run_veo 能力或报价只做输入计划。
+- 用本片参数和分镜，草案期有配乐才按需 timing，只调自由窗。mix 预演核对事件与口播避让。Step 3 批量前先看代表镜 tone。门禁二将 timeline_manifest.json 对应的全片 board 与 24 fps 零视频积分动态粗剪同审，门禁三按原风险试拍，门禁四保留独立全量终审。
+- 原适用节点按已批分工 freeze 同版，工程和审美各自独立，经理 check 合并意见，执行返修。保留原跨厂商选型审批、预算、独立终审和用户确认，不增加用户审看。Step 6 在原主题、优设标题黑和系列题签下用 covers 重排 3:4、4:3、16:9，实看缩略图，不扩大发布范围。收尾 archive 并 find 回查。四账、同键止损、食安连续轨、逐区读速和三层一致性照旧。无声版明确去音轨。
+
 ### 制作时按阶段查阅
 
 用户当前指令优先于 Skill。进入实际制作后，按已定画幅在独立目录[初始化本片参数](references/video-production/design-tokens.md)，使用 `cooking-9x16` 或 `cooking-16x9`，均为 24 fps。只做咨询、考证或文案时无需初始化。分镜、试拍和返工沿用[复查表](references/case-checklist-and-pitfalls.md)第四节，在六列工序表内衔接状态和动作。审核按 24 fps 核对运动证据和账本。
 
-**可选 GSAP 动效 1.0**　Step 2 将六列工序表的动作帧写入 cues，Step 3–4 用 scripts/compose.py --chunk C01 预演、合成。按原生画幅分开冻结 24 fps 的 timeline_manifest.json，保留独立食安轨与真实物理动作。将 S 指向本技能目录，在片内运行 `python3 -B "$S/scripts/motion.py" assets/move.json`，见[七项动效、适用边界和复验命令](references/video-production/motion.md)。未选镜头不填该字段。
+**可选 GSAP 动效 1.0**　Step 2 将六列工序表的动作帧写入 cues，Step 3–4 用 scripts/compose.py --chunk C01 预演、合成。按原生画幅分开冻结 24 fps 的 timeline_manifest.json，保留独立食安轨与真实物理动作。将 S 指向本技能目录，在片内运行 `python3 -B "$S/scripts/motion.py assets/move.json`，见[七项动效、适用边界和复验命令](references/video-production/motion.md)。未选镜头不填该字段。
 
 按需查[公共规范](references/video-production/README.md)。分镜或获批派发时补齐[任务书](references/video-production/shot-contract.md)，跨机装配前[冻结输入](references/video-production/reproducibility.md)，分段与续渲前[检查清单](references/video-production/render-manifest.md)，送审时[分级复检](references/video-production/review-protocol.md)，切换阶段或中断时[记录决定与恢复点](references/video-production/handoff.md)。沿用本流程的预算、审批和审核分工。
 
@@ -136,9 +143,13 @@ metadata:
 
 ---
 
-## Step 6　按需交付封面、文案与终版目录收口
+## Step 6　交付封面、文案与终版目录收口
 
-- **系列与发布设计**。按[创作指南第 5 节](references/step1-5-creative.md)核对实物、往期、素材授权和成片时码，按需交付三层标题、多套封面方案与发布稿。用 SVG 或无头 Chrome 排版，封面主标默认用优设标题黑，图注和片内字幕沿用本片设置。验收实际缩略图。
+- **系列与发布设计**。按[创作指南第 5 节](references/step1-5-creative.md)核对实物、往期、素材授权和成片时码，完整制作默认准备三层标题、封面方案与分平台发布稿，单项交付按约定范围执行。用 SVG 或无头 Chrome 排版，封面主标默认用优设标题黑，图注和片内字幕沿用本片设置。验收实际缩略图。
 - **发布与反馈**。交付文案包时按[互动指南第 5 节](references/audience-memory.md)分平台附置顶追问草稿。有真实反馈时区分家常经验、地方说法和纠错，下期 Step 1 回查依据。只交草稿，不自动回复或置顶。
-- **发布授权分离**：交付平台标题、封面底图/成图、发布文案与成片路径，与实际对外发布分别授权。
+- **发布范围**。完整制作交付后继续 Step 7，只存视频草稿。公开发布须另行授权。
 - **终版目录收口**：终版经用户正式验收后，`output/` 目录**仅保留约定终版交付物**，历史旧版本母版移至归档目录（如 `work/<old-ver>/archive/`）留存备查，严禁误删已验收历史资产。
+
+## Step 7 视频号和小红书草稿箱
+
+门禁四通过、用户验收终版且 Step 6 发布包定稿后，按[双平台视频草稿](references/video-production/platform-drafts.md)调用本机 `$ego-browser`，新建工作区，登录并核对两个账号，分别保存草稿并回读。禁止公开或定时发布。横竖版分别核验审核报告、视频摘要、封面裁区与 `发布稿.md`。各平台只上传约定画幅，保留食安说明、流派限定及署名。
